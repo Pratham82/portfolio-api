@@ -1,0 +1,422 @@
+[
+ {
+  "title": "The Invisible Guest",
+  "year": 2016,
+  "slug": "the-invisible-guest"
+ },
+ {
+  "title": "Cure",
+  "year": 1997,
+  "slug": "cure"
+ },
+ {
+  "title": "Forgotten",
+  "year": 2017,
+  "slug": "forgotten-2017"
+ },
+ {
+  "title": "Ran",
+  "year": 1985,
+  "slug": "ran"
+ },
+ {
+  "title": "Paris, Texas",
+  "year": 1984,
+  "slug": "paris-texas"
+ },
+ {
+  "title": "Little Fish",
+  "year": 2020,
+  "slug": "little-fish-2020"
+ },
+ {
+  "title": "The Secret Agent",
+  "year": 2025,
+  "slug": "the-secret-agent-2025"
+ },
+ {
+  "title": "Eddington",
+  "year": 2025,
+  "slug": "eddington"
+ },
+ {
+  "title": "God's Crooked Lines",
+  "year": 2022,
+  "slug": "gods-crooked-lines-2022"
+ },
+ {
+  "title": "Timecrimes",
+  "year": 2007,
+  "slug": "timecrimes"
+ },
+ {
+  "title": "The Incident",
+  "year": 2014,
+  "slug": "the-incident-2014"
+ },
+ {
+  "title": "Mystic River",
+  "year": 2003,
+  "slug": "mystic-river"
+ },
+ {
+  "title": "The Mastermind",
+  "year": 2025,
+  "slug": "the-mastermind-2025"
+ },
+ {
+  "title": "Sentimental Value",
+  "year": 2025,
+  "slug": "sentimental-value-2025"
+ },
+ {
+  "title": "Monster",
+  "year": 2023,
+  "slug": "monster-2023"
+ },
+ {
+  "title": "Amélie",
+  "year": 2001,
+  "slug": "amelie"
+ },
+ {
+  "title": "La Haine",
+  "year": 1995,
+  "slug": "la-haine"
+ },
+ {
+  "title": "The Killing of a Sacred Deer",
+  "year": 2017,
+  "slug": "the-killing-of-a-sacred-deer"
+ },
+ {
+  "title": "Mickey 17",
+  "year": 2025,
+  "slug": "mickey-17"
+ },
+ {
+  "title": "The Lobster",
+  "year": 2015,
+  "slug": "the-lobster"
+ },
+ {
+  "title": "Metropolis",
+  "year": 2001,
+  "slug": "metropolis-2001"
+ },
+ {
+  "title": "Train Dreams",
+  "year": 2025,
+  "slug": "train-dreams"
+ },
+ {
+  "title": "Seven Samurai",
+  "year": 1954,
+  "slug": "seven-samurai"
+ },
+ {
+  "title": "Maharaja",
+  "year": 2024,
+  "slug": "maharaja-2024"
+ },
+ {
+  "title": "Perfect Days",
+  "year": 2023,
+  "slug": "perfect-days-2023"
+ },
+ {
+  "title": "Papillon",
+  "year": 1973,
+  "slug": "papillon"
+ },
+ {
+  "title": "On the Waterfront",
+  "year": 1954,
+  "slug": "on-the-waterfront"
+ },
+ {
+  "title": "East of Eden",
+  "year": 1955,
+  "slug": "east-of-eden"
+ },
+ {
+  "title": "Harakiri",
+  "year": 1962,
+  "slug": "harakiri"
+ },
+ {
+  "title": "The Little Things",
+  "year": 2021,
+  "slug": "the-little-things-2021"
+ },
+ {
+  "title": "The Lighthouse",
+  "year": 2019,
+  "slug": "the-lighthouse-2019"
+ },
+ {
+  "title": "My Neighbor Totoro",
+  "year": 1988,
+  "slug": "my-neighbor-totoro"
+ },
+ {
+  "title": "The Pianist",
+  "year": 2002,
+  "slug": "the-pianist"
+ },
+ {
+  "title": "The Green Mile",
+  "year": 1999,
+  "slug": "the-green-mile"
+ },
+ {
+  "title": "Vanilla Sky",
+  "year": 2001,
+  "slug": "vanilla-sky"
+ },
+ {
+  "title": "The Talented Mr. Ripley",
+  "year": 1999,
+  "slug": "the-talented-mr-ripley"
+ },
+ {
+  "title": "Twelve Monkeys",
+  "year": 1995,
+  "slug": "twelve-monkeys"
+ },
+ {
+  "title": "The Basketball Diaries",
+  "year": 1995,
+  "slug": "the-basketball-diaries"
+ },
+ {
+  "title": "Passages",
+  "year": 2023,
+  "slug": "passages-2023"
+ },
+ {
+  "title": "Fallen Leaves",
+  "year": 2023,
+  "slug": "fallen-leaves-2023"
+ },
+ {
+  "title": "Yi Yi",
+  "year": 2000,
+  "slug": "yi-yi"
+ },
+ {
+  "title": "The Delinquents",
+  "year": 2023,
+  "slug": "the-delinquents-2023"
+ },
+ {
+  "title": "There Will Be Blood",
+  "year": 2007,
+  "slug": "there-will-be-blood"
+ },
+ {
+  "title": "Pulse",
+  "year": 2001,
+  "slug": "pulse-2001"
+ },
+ {
+  "title": "The Banshees of Inisherin",
+  "year": 2022,
+  "slug": "the-banshees-of-inisherin"
+ },
+ {
+  "title": "Killers of the Flower Moon",
+  "year": 2023,
+  "slug": "killers-of-the-flower-moon"
+ },
+ {
+  "title": "Rebel Moon – Part One: A Child of Fire",
+  "year": 2023,
+  "slug": "rebel-moon-part-one-a-child-of-fire"
+ },
+ {
+  "title": "In the Mood for Love",
+  "year": 2000,
+  "slug": "in-the-mood-for-love"
+ },
+ {
+  "title": "Poor Things",
+  "year": 2023,
+  "slug": "poor-things-2023"
+ },
+ {
+  "title": "Soul",
+  "year": 2020,
+  "slug": "soul-2020"
+ },
+ {
+  "title": "The Boy and the Heron",
+  "year": 2023,
+  "slug": "the-boy-and-the-heron"
+ },
+ {
+  "title": "Porco Rosso",
+  "year": 1992,
+  "slug": "porco-rosso"
+ },
+ {
+  "title": "Grave of the Fireflies",
+  "year": 1988,
+  "slug": "grave-of-the-fireflies"
+ },
+ {
+  "title": "Léon: The Professional",
+  "year": 1994,
+  "slug": "leon-the-professional"
+ },
+ {
+  "title": "Ghost in the Shell",
+  "year": 1995,
+  "slug": "ghost-in-the-shell"
+ },
+ {
+  "title": "The Revenant",
+  "year": 2015,
+  "slug": "the-revenant-2015"
+ },
+ {
+  "title": "The Secret Life of Walter Mitty",
+  "year": 2013,
+  "slug": "the-secret-life-of-walter-mitty-2013"
+ },
+ {
+  "title": "Hacksaw Ridge",
+  "year": 2016,
+  "slug": "hacksaw-ridge"
+ },
+ {
+  "title": "Lost in Translation",
+  "year": 2003,
+  "slug": "lost-in-translation"
+ },
+ {
+  "title": "The Room",
+  "year": 2003,
+  "slug": "the-room"
+ },
+ {
+  "title": "Moonlight",
+  "year": 2016,
+  "slug": "moonlight-2016"
+ },
+ {
+  "title": "Princess Mononoke",
+  "year": 1997,
+  "slug": "princess-mononoke"
+ },
+ {
+  "title": "Magnolia",
+  "year": 1999,
+  "slug": "magnolia"
+ },
+ {
+  "title": "The Butterfly Effect",
+  "year": 2004,
+  "slug": "the-butterfly-effect"
+ },
+ {
+  "title": "Mommy",
+  "year": 2014,
+  "slug": "mommy-2014"
+ },
+ {
+  "title": "Lie with Me",
+  "year": 2005,
+  "slug": "lie-with-me"
+ },
+ {
+  "title": "Nymphomaniac: Vol. I",
+  "year": 2013,
+  "slug": "nymphomaniac-volume-i"
+ },
+ {
+  "title": "Blonde",
+  "year": 2022,
+  "slug": "blonde-2022"
+ },
+ {
+  "title": "The Great Gatsby",
+  "year": 2013,
+  "slug": "the-great-gatsby-2013"
+ },
+ {
+  "title": "The Curious Case of Benjamin Button",
+  "year": 2008,
+  "slug": "the-curious-case-of-benjamin-button"
+ },
+ {
+  "title": "Cherry",
+  "year": 2021,
+  "slug": "cherry-2021"
+ },
+ {
+  "title": "Little Miss Sunshine",
+  "year": 2006,
+  "slug": "little-miss-sunshine"
+ },
+ {
+  "title": "The Truman Show",
+  "year": 1998,
+  "slug": "the-truman-show"
+ },
+ {
+  "title": "The Perks of Being a Wallflower",
+  "year": 2012,
+  "slug": "the-perks-of-being-a-wallflower"
+ },
+ {
+  "title": "10 Things I Hate About You",
+  "year": 1999,
+  "slug": "10-things-i-hate-about-you"
+ },
+ {
+  "title": "Ford v Ferrari",
+  "year": 2019,
+  "slug": "ford-v-ferrari"
+ },
+ {
+  "title": "After",
+  "year": 2019,
+  "slug": "after-2019"
+ },
+ {
+  "title": "No Hard Feelings",
+  "year": 2023,
+  "slug": "no-hard-feelings-2023"
+ },
+ {
+  "title": "Creed III",
+  "year": 2023,
+  "slug": "creed-iii"
+ },
+ {
+  "title": "La La Land",
+  "year": 2016,
+  "slug": "la-la-land"
+ },
+ {
+  "title": "Barbie",
+  "year": 2023,
+  "slug": "barbie"
+ },
+ {
+  "title": "Vertigo",
+  "year": 1958,
+  "slug": "vertigo"
+ },
+ {
+  "title": "Blade Runner 2049",
+  "year": 2017,
+  "slug": "blade-runner-2049"
+ },
+ {
+  "title": "Desperado",
+  "year": 1995,
+  "slug": "desperado"
+ }
+]
