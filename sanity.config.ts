@@ -18,7 +18,15 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Singletons are opened from the desk, never created from the "new document" menu.
-    templates: (templates) => templates.filter(({schemaType}) => !singletonTypes.has(schemaType)),
+    templates: (templates) => [
+      ...templates.filter(({schemaType}) => !singletonTypes.has(schemaType)),
+      ...(['music', 'movie', 'anime'] as const).map((kind) => ({
+        id: `backlog-${kind}`,
+        title: `Backlog: ${kind}`,
+        schemaType: 'backlogItem',
+        value: {kind},
+      })),
+    ],
   },
 
   document: {
