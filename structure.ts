@@ -28,6 +28,30 @@ export const structure: StructureResolver = (S) =>
       ),
       S.divider(),
       S.documentTypeListItem('link').title('Links'),
+      S.listItem()
+        .title('Backlog')
+        .id('backlog')
+        .child(
+          S.list()
+            .title('Backlog')
+            .items([
+              ['music', 'Music'],
+              ['movie', 'Movies'],
+              ['anime', 'Anime'],
+            ].map(([kind, title]) =>
+              S.listItem()
+                .title(title)
+                .id(`backlog-${kind}`)
+                .child(
+                  S.documentList()
+                    .title(title)
+                    .schemaType('backlogItem')
+                    .filter('_type == "backlogItem" && kind == $kind')
+                    .params({kind})
+                    .initialValueTemplates([S.initialValueTemplateItem(`backlog-${kind}`)]),
+                ),
+            )),
+        ),
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('author').title('Authors'),
       S.divider(),
