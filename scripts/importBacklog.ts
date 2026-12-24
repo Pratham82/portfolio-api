@@ -46,6 +46,7 @@ const add = (item: Omit<Item, 'mentions'>, mention: Mention) => {
 const NFR = 'NFR Podcast: Top 25 Rap Albums of 2026'
 const LOU = `${NFR} (Lou)`
 const COHOST = `${NFR} (co-host)`
+const MERGED = `${NFR} (combined)`
 const HONORABLE = `${NFR} (honorable mentions)`
 const PASSING = `${NFR} (mentioned in passing)`
 
@@ -217,18 +218,45 @@ rated.forEach(([title, episodes, volumes, rating], i) => {
   )
 })
 
+// ---- Merge Lou's and the co-host's lists into one ----
+// Combined rank = average of both ranks; an album missing from one list counts as 26th there.
+const hostRanks = new Map<string, {lou?: number; cohost?: number}>()
+for (const [id, item] of items) {
+  const lou = item.mentions.find((m) => m.list === LOU)?.rank
+  const cohost = item.mentions.find((m) => m.list === COHOST)?.rank
+  if (lou || cohost) hostRanks.set(id, {lou, cohost})
+}
+const score = ({lou, cohost}: {lou?: number; cohost?: number}) => ((lou ?? 26) + (cohost ?? 26)) / 2
+const order = [...hostRanks.entries()].sort(
+  ([aId, a], [bId, b]) =>
+    score(a) - score(b) ||
+    Math.min(a.lou ?? 26, a.cohost ?? 26) - Math.min(b.lou ?? 26, b.cohost ?? 26) ||
+    aId.localeCompare(bId),
+)
+order.forEach(([id, ranks], i) => {
+  const item = items.get(id)!
+  item.mentions = item.mentions.filter((m) => m.list !== LOU && m.list !== COHOST)
+  item.mentions.unshift({list: MERGED, rank: i + 1})
+  const picks = [
+    ranks.lou ? `Lou #${ranks.lou}` : 'Not on Lou\'s list',
+    ranks.cohost ? `co-host #${ranks.cohost}` : 'not on the co-host\'s list',
+  ].join(' · ')
+  item.notes = [picks, item.notes].filter(Boolean).join('. ')
+})
+
 // ---- Write ----
+// createIfNotExists + patch, so a re-run keeps covers, `done` and anything else set in the Studio.
 const tx = client.transaction()
 for (const [_id, item] of items) {
-  const doc = {
-    _id,
-    _type: 'backlogItem',
-    ...item,
-    done: item.done ?? false,
-    mentions: item.mentions.map((mention, i) => ({_key: `m${i}`, _type: 'backlogMention', ...mention})),
-  }
-  console.log(`${dryRun ? '[dry run] ' : ''}createOrReplace ${_id}`)
-  tx.createOrReplace(doc)
+  console.log(`${dryRun ? '[dry run] ' : ''}upsert ${_id}`)
+  tx.createIfNotExists({_id, _type: 'backlogItem', kind: item.kind, title: item.title, done: item.done ?? false})
+  const {done: _done, mentions, ...fields} = item
+  tx.patch(_id, {
+    set: {
+      ...Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined)),
+      mentions: mentions.map((mention, i) => ({_key: `m${i}`, _type: 'backlogMention', ...mention})),
+    },
+  })
 }
 console.log(`${items.size} items`)
 

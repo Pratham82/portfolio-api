@@ -13,7 +13,9 @@ const dryRun = process.argv.includes('--dry-run')
 const client = getCliClient({apiVersion: '2025-01-01'})
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-const norm = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+// Compact form: lower case, $ read as s, everything but letters and digits dropped ("Ca$ino" = "casino").
+const norm = (value: string) =>
+  value.toLowerCase().replace(/\$/g, 's').replace(/&/g, 'and').normalize('NFD').replace(/[^a-z0-9]+/g, '')
 
 const getJson = async (url: string, init?: RequestInit, retries = 3): Promise<any> => {
   for (let attempt = 0; attempt < retries; attempt++) {
@@ -36,21 +38,33 @@ interface Item {
   creator?: string
 }
 
+const searchAlbums = async (term: string): Promise<any[]> => {
+  const data = await getJson(
+    `https://itunes.apple.com/search?media=music&entity=album&limit=25&term=${encodeURIComponent(term)}`,
+  )
+  return data?.results ?? []
+}
+
 const musicCover = async ({title, creator}: Item) => {
-  const term = encodeURIComponent(`${title} ${creator ?? ''}`.trim())
-  const data = await getJson(`https://itunes.apple.com/search?media=music&entity=album&limit=10&term=${term}`)
-  const results: any[] = data?.results ?? []
   const wanted = norm(title)
   const artists = (creator ?? '').split(/&|,| and /).map(norm).filter(Boolean)
-  const hit = results.find((r) => {
-    const name = norm(String(r.collectionName ?? '')).replace(/ (ep|single|deluxe|deluxe edition)$/, '')
+  const match = (r: any) => {
+    const name = norm(String(r.collectionName ?? ''))
     const artist = norm(String(r.artistName ?? ''))
-    const titleOk = name === wanted || name.startsWith(wanted)
+    // "Crybaby (Deluxe)" and "Two - EP" still count; "Two Face" does not.
+    const titleOk = name === wanted || name.startsWith(wanted + 'deluxe') || name.startsWith(wanted + 'ep')
     const artistOk = !artists.length || artists.some((a) => artist.includes(a) || a.includes(artist))
     return titleOk && artistOk
-  })
-  // 600px art instead of the default 100px thumbnail.
-  return hit?.artworkUrl100?.replace('100x100bb', '600x600bb') as string | undefined
+  }
+  // Title + artist first; then the artist alone, which finds albums the combined search misses.
+  const queries = [`${title} ${creator ?? ''}`.trim(), ...(creator ? [creator.split(/&|,/)[0].trim()] : [])]
+  for (const term of queries) {
+    const hit = (await searchAlbums(term)).find(match)
+    // 600px art instead of the default 100px thumbnail.
+    if (hit) return hit.artworkUrl100?.replace('100x100bb', '600x600bb') as string | undefined
+    await sleep(3200)
+  }
+  return undefined
 }
 
 const ANILIST_QUERY = `query ($search: String) {

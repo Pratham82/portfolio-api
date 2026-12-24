@@ -103,9 +103,17 @@ export default defineType({
     }),
     defineField({name: 'notes', title: 'Notes', type: 'text', rows: 3}),
     defineField({
+      name: 'spotifyUrl',
+      title: 'Spotify link',
+      description:
+        'Album link, e.g. https://open.spotify.com/album/… The site links to it and takes the cover from Spotify when there is no uploaded image.',
+      type: 'url',
+      hidden: ({document}) => document?.kind !== 'music',
+    }),
+    defineField({
       name: 'coverUrl',
       title: 'Cover URL',
-      description: 'Used when no cover image is uploaded.',
+      description: 'Fallback when there is no uploaded image or Spotify link.',
       type: 'url',
     }),
     defineField({
