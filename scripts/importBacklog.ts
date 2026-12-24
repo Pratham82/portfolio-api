@@ -35,17 +35,43 @@ const slugify = (value: string) =>
 
 const items = new Map<string, Item>()
 
+/**
+ * The podcast list was transcribed by ear, so some titles differ from the real release.
+ * Each entry maps the transcribed title to the Spotify title and artist. The _id still comes
+ * from the transcribed title, so existing documents (and their covers) are kept. "Moving Fast"
+ * and "Always Moving" are the same album, so they share one _id.
+ */
+const OFFICIAL: Record<string, {title: string; creator: string; idFrom?: string}> = {
+  'Bulldog': {title: 'BULLDAWG', creator: 'Kenny Mason'},
+  'Forever End Someday': {title: 'Forever Ends Someday', creator: 'Wesley Joseph'},
+  'God, Afro and Gold Hoops': {title: 'God Gotta Afro & Gold Hoops', creator: 'Rapsody'},
+  'Grace for the Hungry': {title: 'GRACE 4 DA HUNGRY', creator: 'Cap1talA'},
+  'My Ghost Go Ghost': {title: 'My Ghosts Go Ghost', creator: 'By Storm & Injury Reserve'},
+  'Red Star Woo: The Worldwide Scourge': {title: 'REDSTAR WU & THE WORLDWIDE SCOURGE', creator: 'Genesis Owusu'},
+  'Socket to My Pocket': {title: 'Sock It 2 My Pocket', creator: 'Rome Streetz'},
+  'Striking': {title: 'STRIKING', creator: 'Ovrkast.'},
+  'Two': {title: 'ii', creator: 'Denzel Curry & Kenny Beats'},
+  'Wax Museum': {title: "WHACK'S MUSEUM", creator: 'Tierra Whack'},
+  'Diligence 2': {title: 'DILLAGENCE II', creator: 'Busta Rhymes & J Dilla'},
+  'Surrender': {title: 'Sir Render', creator: 'Navy Blue'},
+  'Blood Lux': {title: 'Half Blood (BloodLuxe)', creator: 'slayr'},
+  'Moving Fast': {title: 'ALWAYS MOVING', creator: 'BexBlu & Paul Stephan', idFrom: 'Always Moving'},
+  'Always Moving': {title: 'ALWAYS MOVING', creator: 'BexBlu & Paul Stephan'},
+}
+
 const add = (item: Omit<Item, 'mentions'>, mention: Mention) => {
-  const id = `backlog-${item.kind}-${slugify(item.title)}`
+  const official = item.kind === 'music' ? OFFICIAL[item.title] : undefined
+  const id = `backlog-${item.kind}-${slugify(official?.idFrom ?? item.title)}`
   const existing = items.get(id)
   if (existing) existing.mentions.push(mention)
-  else items.set(id, {...item, mentions: [mention]})
+  else items.set(id, {...item, ...(official ? {title: official.title, creator: official.creator} : {}), mentions: [mention]})
 }
 
 // ---- Music: NFR Podcast, "Top 25 Rap Albums of 2026" ----
 const NFR = 'NFR Podcast: Top 25 Rap Albums of 2026'
 const LOU = `${NFR} (Lou)`
 const COHOST = `${NFR} (co-host)`
+const MERGED = `${NFR} (combined)`
 const HONORABLE = `${NFR} (honorable mentions)`
 const PASSING = `${NFR} (mentioned in passing)`
 
@@ -217,18 +243,45 @@ rated.forEach(([title, episodes, volumes, rating], i) => {
   )
 })
 
+// ---- Merge Lou's and the co-host's lists into one ----
+// Combined rank = average of both ranks; an album missing from one list counts as 26th there.
+const hostRanks = new Map<string, {lou?: number; cohost?: number}>()
+for (const [id, item] of items) {
+  const lou = item.mentions.find((m) => m.list === LOU)?.rank
+  const cohost = item.mentions.find((m) => m.list === COHOST)?.rank
+  if (lou || cohost) hostRanks.set(id, {lou, cohost})
+}
+const score = ({lou, cohost}: {lou?: number; cohost?: number}) => ((lou ?? 26) + (cohost ?? 26)) / 2
+const order = [...hostRanks.entries()].sort(
+  ([aId, a], [bId, b]) =>
+    score(a) - score(b) ||
+    Math.min(a.lou ?? 26, a.cohost ?? 26) - Math.min(b.lou ?? 26, b.cohost ?? 26) ||
+    aId.localeCompare(bId),
+)
+order.forEach(([id, ranks], i) => {
+  const item = items.get(id)!
+  item.mentions = item.mentions.filter((m) => m.list !== LOU && m.list !== COHOST)
+  item.mentions.unshift({list: MERGED, rank: i + 1})
+  const picks = [
+    ranks.lou ? `Lou #${ranks.lou}` : 'Not on Lou\'s list',
+    ranks.cohost ? `co-host #${ranks.cohost}` : 'not on the co-host\'s list',
+  ].join(' · ')
+  item.notes = [picks, item.notes].filter(Boolean).join('. ')
+})
+
 // ---- Write ----
+// createIfNotExists + patch, so a re-run keeps covers, `done` and anything else set in the Studio.
 const tx = client.transaction()
 for (const [_id, item] of items) {
-  const doc = {
-    _id,
-    _type: 'backlogItem',
-    ...item,
-    done: item.done ?? false,
-    mentions: item.mentions.map((mention, i) => ({_key: `m${i}`, _type: 'backlogMention', ...mention})),
-  }
-  console.log(`${dryRun ? '[dry run] ' : ''}createOrReplace ${_id}`)
-  tx.createOrReplace(doc)
+  console.log(`${dryRun ? '[dry run] ' : ''}upsert ${_id}`)
+  tx.createIfNotExists({_id, _type: 'backlogItem', kind: item.kind, title: item.title, done: item.done ?? false})
+  const {done: _done, mentions, ...fields} = item
+  tx.patch(_id, {
+    set: {
+      ...Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined)),
+      mentions: mentions.map((mention, i) => ({_key: `m${i}`, _type: 'backlogMention', ...mention})),
+    },
+  })
 }
 console.log(`${items.size} items`)
 

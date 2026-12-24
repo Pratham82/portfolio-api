@@ -20,7 +20,8 @@
     "import-content": "sanity exec scripts/importContent.ts --with-user-token --",
     "import-backlog": "sanity exec scripts/importBacklog.ts --with-user-token --",
     "fetch-covers": "sanity exec scripts/fetchCovers.ts --with-user-token --",
-    "import-movies": "sanity exec scripts/importMovies.ts --with-user-token --"
+    "import-movies": "sanity exec scripts/importMovies.ts --with-user-token --",
+    "fetch-spotify": "sanity exec scripts/fetchSpotifyLinks.ts --with-user-token --"
   },
   "keywords": [
     "sanity"
