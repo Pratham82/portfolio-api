@@ -52,6 +52,7 @@ export const structure: StructureResolver = (S) =>
                 ),
             )),
         ),
+      S.documentTypeListItem('book').title('Books'),
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('author').title('Authors'),
       S.divider(),

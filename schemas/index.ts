@@ -11,6 +11,7 @@ import homePage from './homePage'
 import workExperiencePage from './workExperience'
 import nowPage, {favouriteFilm} from './nowPage'
 import link from './link'
+import book from './book'
 import backlogItem, {backlogMention} from './backlogItem'
 
 // Schemas
@@ -61,6 +62,9 @@ export const schemaTypes = [
   nowPage,
   favouriteFilm,
   link,
+
+  // books
+  book,
 
   // backlog
   backlogItem,
