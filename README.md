@@ -26,6 +26,7 @@ The desk (`structure.ts`) shows:
 | Experience  | `workExperiencePage` (singleton)                                      | Company logos, and `resume.resumeLink`: the site reads roles and bullets from that resume PDF                                                                      |
 | Now         | `nowPage` (singleton)                                                 | `/now`: `updated`, `body` (markdown, rendered as MDX) and `favouriteFilms` (up to 4 `favouriteFilm`s: title, release year, Letterboxd URL; posters come from TMDB) |
 | Links       | `link`                                                                | `/links` and `/links/<slug>`: title, slug, description, categories, URL, date, markdown body                                                                       |
+| Books       | `book`                                                                | `/books`: title, author, shelf position, cover, spine colours, pages (thickness) and height in mm                                                                  |
 | Projects    | `project`                                                             | `/projects`                                                                                                                                                        |
 | Authors     | `author`                                                              | Blog post bylines                                                                                                                                                  |
 | Legacy      | `aboutPage`, `post`, `blogsPage`, `category`, `contactsPage`, `photo` | Not read by the site; kept until the blog migration is planned                                                                                                     |
@@ -52,6 +53,7 @@ npm run dev   # Studio at http://localhost:3333
 | `npm run typecheck` / `npm run lint`    | `tsc --noEmit` / ESLint                                                                                                                                            |
 | `npm run migrate [-- --dry-run]`        | One-off Sanity 6 data migration (singleton IDs, resume link, tech stack typo). Safe to re-run                                                                      |
 | `npm run import-content [-- --dry-run]` | One-off import of the site's old Now and Links MDX files. Already run; the source files have since been removed from portfolio-v5, so it's kept for reference only |
+| `npm run import-books [-- --dry-run]`   | Seed the bookshelf, with covers. Safe to re-run; keeps Studio edits                                                                                                |
 
 ## Changing a schema
 
